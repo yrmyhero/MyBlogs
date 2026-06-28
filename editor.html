@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="写文章">
+  <title>写文章 - 我的博客</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 导航栏 -->
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="site-title">我的博客</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">主页</a></li>
+          <li><a href="projects.html">项目</a></li>
+          <li><a href="info.html">信息</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 编辑器主体 -->
+  <main class="main-content">
+    <div class="container" id="editorApp">
+
+      <div class="page-header editor-header">
+        <h2 id="editorPageTitle">写文章</h2>
+        <div class="editor-header-actions">
+          <button type="button" class="btn btn-sm" id="btnCancel">取消</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnSave">保存</button>
+        </div>
+      </div>
+
+      <input type="hidden" id="editorId" value="">
+
+      <!-- 标题 -->
+      <div class="editor-field">
+        <input
+          type="text"
+          id="editorTitle"
+          class="editor-title-input"
+          placeholder="文章标题"
+          autocomplete="off"
+        >
+      </div>
+
+      <!-- 标签 -->
+      <div class="editor-field">
+        <input
+          type="text"
+          id="editorTags"
+          class="editor-tags-input"
+          placeholder="标签（用逗号分隔，如：技术, 前端）"
+          autocomplete="off"
+        >
+      </div>
+
+      <!-- 工具栏 -->
+      <div class="editor-toolbar">
+        <button type="button" class="toolbar-btn" id="btnUploadImage" title="上传图片">🖼 上传图片</button>
+        <button type="button" class="toolbar-btn" id="btnInsertImageUrl" title="图片链接">🔗 图片链接</button>
+        <input type="file" id="fileInputImage" accept="image/*" style="display:none">
+        <button type="button" class="toolbar-btn" id="btnUploadMd" title="上传 Markdown 文件">📄 上传 MD</button>
+        <input type="file" id="fileInputMd" accept=".md,.markdown,.txt" style="display:none">
+        <span class="toolbar-feedback" id="uploadFeedback">✅ 文件已加载</span>
+      </div>
+
+      <!-- 移动端 Tab 切换（仅窄屏可见） -->
+      <div class="editor-tabs" id="editorTabs">
+        <button type="button" class="editor-tab active" id="tabEdit">编辑</button>
+        <button type="button" class="editor-tab" id="tabPreview">预览</button>
+      </div>
+
+      <!-- 编辑 / 预览 分栏 -->
+      <div class="editor-panels">
+        <div class="editor-pane" id="editorPane">
+          <textarea
+            id="editorContent"
+            class="editor-textarea"
+            placeholder="在此输入 Markdown 内容…&#10;&#10;## 欢迎使用 Markdown&#10;&#10;支持 **粗体**、*斜体*、`代码`、&#10;[链接](url) 和 ![图片](url)。"
+          ></textarea>
+        </div>
+        <div class="editor-pane editor-preview-wrapper" id="previewPaneWrapper">
+          <div class="editor-preview" id="editorPreview"></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- 底部 -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 我的博客 · 简单记录，安静思考</p>
+    </div>
+  </footer>
+
+  <!-- Markdown 解析库 -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
